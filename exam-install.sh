@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Instalator CPENT Exam Assistant — samodzielny asystent na wlasny egzamin.
-# Uruchom na dowolnej maszynie (Parrot/Kali/Linux):
+# Instalator CPENT AI — samodzielne narzedzie-agent. Uruchom na dowolnej maszynie (Parrot/Kali/Linux):
 #   curl -fsSL https://cpent.chlebicki.art/exam-install.sh | bash
 # Albo z GitHuba:
 #   curl -fsSL https://raw.githubusercontent.com/Artur12555/cpent_helper_for_students/main/exam-install.sh | bash
@@ -10,7 +9,7 @@ RAW="https://raw.githubusercontent.com/Artur12555/cpent_helper_for_students/main
 DEST="$HOME/cpent-exam"
 
 echo
-echo "  ==> Instalacja CPENT Exam Assistant"
+echo "  ==> Instalacja CPENT AI"
 echo
 
 need=""
@@ -28,18 +27,16 @@ fi
 
 echo "  Pobieram narzedzie ..."
 rm -rf "$DEST"; mkdir -p "$DEST"
-# Preferuj paczke z serwisu; fallback na pojedyncze pliki z GitHuba.
 if curl -fsSL "$SITE/cpent-assistant.tar.gz" -o /tmp/cpent-exam.tar.gz 2>/dev/null; then
   tar -xzf /tmp/cpent-exam.tar.gz -C "$DEST" --strip-components=1
 else
-  for f in agent.py exam-run.sh README.md; do
-    curl -fsSL "$RAW/$f" -o "$DEST/$f"
-  done
+  for f in agent.py exam-run.sh README.md; do curl -fsSL "$RAW/$f" -o "$DEST/$f"; done
 fi
 chmod +x "$DEST/exam-run.sh" "$DEST/agent.py" 2>/dev/null || true
 
 mkdir -p "$HOME/.local/bin"
 ln -sf "$DEST/exam-run.sh" "$HOME/.local/bin/cpent-exam"
+rm -f "$HOME/.local/bin/cpent-assistant" "$HOME/.local/bin/cpent-coach" 2>/dev/null || true
 
 echo
 echo "  Gotowe!"

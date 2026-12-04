@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# CPENT Exam Assistant — samodzielny tryb egzaminacyjny w tmux (CPENT_MODE=exam).
-# Po lewej agent, po prawej podglad plikow. Zamkniecie okna NIE konczy sesji.
+# CPENT AI — uruchamia narzedzie w tmux: po lewej agent, po prawej podglad plikow.
+# Zamkniecie okna NIE konczy sesji — tmux trzyma stan; ponowne uruchomienie przywraca.
 set -e
-export CPENT_MODE=exam
 SESSION="cpent-exam"
 SELF="$(readlink -f "$0" 2>/dev/null || echo "$0")"
 DIR="$(cd "$(dirname "$SELF")" && pwd)"
@@ -19,8 +18,8 @@ else
   FILECMD="while true; do clear; printf '\033[1;35m  PLIKI AGENTA (workspace)\033[0m\n\n'; ls -laR \"$WS\"; sleep 2; done"
 fi
 
-tmux new-session -d -s "$SESSION" -n exam \
-  "cd '$DIR'; CPENT_MODE=exam python3 agent.py; echo; echo '[agent zakonczony — nacisnij Enter]'; read _"
+tmux new-session -d -s "$SESSION" -n cpent \
+  "cd '$DIR'; python3 agent.py; echo; echo '[agent zakonczony — nacisnij Enter]'; read _"
 tmux split-window -h -l 34% -t "$SESSION" "bash -c \"$FILECMD\""
 tmux select-pane -t "$SESSION".0
 tmux set-option -t "$SESSION" mouse on >/dev/null 2>&1 || true
